@@ -1,5 +1,9 @@
 # energy_brockhaus — global energy policy reference
 
+The policy registry: CSV tables of energy policy per country, described by
+`SCHEMA.md`. pypsa-app consumes it as its optional extra `policy`, installed from
+a `v*` git tag of this repo. Data is licensed CC-BY-4.0 (`LICENSE`).
+
 A longitudinal, cross-source database of **assets, targets, subsidies and
 regulation** for the world's energy systems. It exists so the interviewing agent
 can answer *"what applies to country C, in year Y, for technology T?"* without
