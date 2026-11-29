@@ -42,6 +42,7 @@ python3 tools/integrate_research.py _work/bundles/XX.json             # 5. land
 python3 tools/build_sources.py              # 6. refresh the provenance index
 python3 _qa/check_registry.py               # 7. must exit 0
 python3 tools/build_coverage.py             # 8. regenerate coverage
+python3 tools/build_datapackage.py          # after a CSV header or vocabulary change
 python3 _qa/check_registry.py               # 9. must still exit 0
 ```
 

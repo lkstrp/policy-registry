@@ -28,6 +28,18 @@ python3 _qa/check_registry.py                              # the mechanical orac
 
 Stdlib only — no pandas, no env activation. Runs anywhere `python3` does.
 
+## Install
+
+Not on PyPI; install from a `v*` git tag:
+
+```bash
+pip install "policy-registry @ git+https://github.com/lkstrp/policy-registry@v0.1.0"
+python3 -c 'from importlib.resources import files; print(files("policy_registry").joinpath("targets.csv").read_text()[:200])'
+```
+
+The wheel carries the CSVs and `datapackage.json` under `policy_registry/`.
+An editable install does not expose the data.
+
 ## The three query axes
 
 - **`country`** — ISO-2 (`DE`, `NG`, …), or a bloc code from `blocs.csv`.

@@ -112,6 +112,27 @@ The rule is *at most `med`* rather than the stricter *`low` only*: 3,187 of
 project, so blanket-demoting them to `low` would misrepresent the registry more
 than it would protect a reader.
 
+## Vocabularies
+
+The closed lists below are enforced by `datapackage.json`, which
+`tools/build_datapackage.py` generates. Country, unit, basis and technology
+lists are read from `tools/countries.py`, `blocs.csv`, `tools/unit_map.py` and
+`technology_taxonomy.csv`, so they cannot drift from them.
+
+| field | values |
+|---|---|
+| `country` | ISO-2 codes from `tools/countries.py` `WORLD`, the bloc codes in `blocs.csv`, `EU` (EU-level rows, from `NONCOUNTRY`), and `*` |
+| `confidence` | `high`, `med`, `low` |
+| source `tier` | `1`, `2`, `3` |
+| `status`, assets | `operational`, `under_construction`, `planned`, `announced`, `permitted`, `retired`, `cancelled` |
+| `status`, subsidies | `active`, `closed`, `announced`, `proposed` |
+| `status`, regulation | `in_force`, `adopted`, `proposed`, `repealed` |
+| `scenario` | the tokens in the ranking table above, in their stored casing: `legislated`, `adopted`, `ndc`, `announced`, `planned`, `lts`, `WAM`, `WEM`, `projection`. `WAM` and `WEM` are stored in upper case; consumers compare scenarios case-insensitively. |
+| `binding` | `binding`, `indicative` |
+| `completeness` | `complete`, `partial`, `seed`, `missing` |
+
+Open-ended columns (`mechanism`, `type`, `stage`, `kind`) have no enum.
+
 ## coverage.csv — generated
 
 Regenerate with `tools/build_coverage.py`. The verdict rule lives in
