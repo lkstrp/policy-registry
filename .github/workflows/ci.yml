@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - name: Build wheel
+        run: uv build
+      - name: Check wheel contents
+        run: python3 _qa/check_wheel.py dist/*.whl
+      - name: Check datapackage.json is current
+        run: python3 tools/build_datapackage.py && git diff --exit-code datapackage.json
+      - name: Validate datapackage
+        run: uvx --from 'frictionless>=5,<6' frictionless validate datapackage.json
+      - name: Check registry
+        run: python3 _qa/check_registry.py
+      - name: Validate registry
+        run: python3 tools/registry.py validate

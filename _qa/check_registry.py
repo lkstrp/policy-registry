@@ -2,7 +2,7 @@
 """check_registry — is the energy brockhaus internally consistent and honestly
 provenanced?
 
-A dumb, mechanical oracle in the referee's style: no AI, no judgment about
+A dumb, mechanical oracle: no AI, no judgment about
 whether a target is *right*, only whether the tables say what they claim to say.
 Exit 1 iff any FAIL.
 
@@ -39,11 +39,10 @@ from urllib.parse import urlparse
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
-REPO = BASE.parent.parent
 
-sys.path.insert(0, str(REPO / "referee"))
+sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(BASE / "tools"))
-from common import Report                                    # noqa: E402
+from report import Report                                    # noqa: E402
 from countries import WORLD_SET, WILDCARD                     # noqa: E402
 from unit_map import UNITS, BASIS                             # noqa: E402
 

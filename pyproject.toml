@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "policy-registry"
+version = "0.1.0"
+description = "Global energy policy registry: CSV tables with a Frictionless datapackage.json"
+readme = "README.md"
+license = "CC-BY-4.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/policy_registry"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"assets.csv" = "policy_registry/assets.csv"
+"subsidies.csv" = "policy_registry/subsidies.csv"
+"regulation.csv" = "policy_registry/regulation.csv"
+"targets.csv" = "policy_registry/targets.csv"
+"sources.csv" = "policy_registry/sources.csv"
+"blocs.csv" = "policy_registry/blocs.csv"
+"coverage.csv" = "policy_registry/coverage.csv"
+"technology_taxonomy.csv" = "policy_registry/technology_taxonomy.csv"
+"datapackage.json" = "policy_registry/datapackage.json"
